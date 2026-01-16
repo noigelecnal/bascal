@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tatakbo kahit pagod na, basta maabot lang kita</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for beautiful math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<div id="info">
+  <h1>Related Rates</h1>
+  <p>Boat moves away from shore, lifeguard tracks angle of sight.</p>
+  <p><strong>Distance:</strong> <span id="distance">0.00</span> m</p>
+  <div id="controls">
+    <button id="pausePlayBtn">Play</button>
+    <button id="restartBtn">Restart</button>
+    <button id="mathBtn">Math Solution</button>
+  </div>
+</div>
+
+<div id="lifeguardSpeedLabel" class="speed-label lifeguard-label">
+  <div class="speed-value">2 m/s</div>
+  <div class="speed-title">LIFEGUARD</div>
+</div>
+
+<div id="boatSpeedLabel" class="speed-label boat-label">
+  <div class="speed-value">5 m/s</div>
+  <div class="speed-title">BOAT</div>
+</div>
+
+<div id="distanceLabel" class="distance-label">
+  <span id="distanceValue">0.00 m</span>
+</div>
+
+<!-- Math Solution Modal -->
+<div id="mathModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="math-solution">
+      <h2>Related Rates: Line of Sight Problem</h2>
+      
+      <h3>Problem Statement</h3>
+      <p>A rescue team is monitoring a boat drifting away from shore. The boat moves perpendicular to the shoreline at a constant speed (5 m/s), while a lifeguard runs along the shore (2 m/s) to keep the boat in sight. We need to determine how fast the angle of sight is changing.</p>
+      
+      <h3>Variables</h3>
+      <ul>
+        <li><strong>y(t)</strong> = distance of boat from shore (m) <span class="katex-inline">$$\frac{dy}{dt} = 5 \text{ m/s}$$</span></li>
+        <li><strong>x(t)</strong> = distance of lifeguard along shore (m) <span class="katex-inline">$$\frac{dx}{dt} = 2 \text{ m/s}$$</span></li>
+        <li><strong>θ(t)</strong> = angle of sight between lifeguard and boat</li>
+        <li><strong>dθ/dt</strong> = rate of change of angle (what we're solving for)</li>
+      </ul>
+      
+      <h3>Trigonometric Relationship</h3>
+      <p>From the right triangle formed, we use tangent:</p>
+      <div class="equation">$$\tan \theta = \frac{y}{x}$$</div>
+      
+      <h3>Differentiate Both Sides</h3>
+      <p>Using chain rule and quotient rule:</p>
+      <div class="equation">$$\sec^2 \theta \cdot \frac{d\theta}{dt} = \frac{x \cdot \frac{dy}{dt} - y \cdot \frac{dx}{dt}}{x^2}$$</div>
+      
+      <h3>Simplified Form</h3>
+      <p>Since <span class="katex-inline">$$\sec^2 \theta = 1 + \tan^2 \theta = \frac{x^2 + y^2}{x^2}$$</span>:</p>
+      <div class="equation main-equation">$$\frac{d\theta}{dt} = \frac{x \cdot \frac{dy}{dt} - y \cdot \frac{dx}{dt}}{x^2 + y^2}$$</div>
+      
+      <h3>Application</h3>
+      <p>In our simulation:</p>
+      <ul>
+        <li>dy/dt = 5 m/s (boat speed)</li>
+        <li>dx/dt = 2 m/s (lifeguard speed)</li>
+        <li>The angle changes based on their relative positions</li>
+        <li>As distance increases, the angle change slows down</li>
+      </ul>
+      
+      <h3>Key Insights</h3>
+      <ul>
+        <li>When lifeguard and boat are close together, small movements create large angle changes</li>
+        <li>As they move farther apart, the angle changes more slowly</li>
+        <li>The relationship is non-linear — harder to track at distance</li>
+        <li>Real rescue operations use this principle for following objects</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@r128/build/three.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
